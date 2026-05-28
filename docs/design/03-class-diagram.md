@@ -298,5 +298,5 @@ classDiagram
 ## 6. 설계 트레이드오프 노트
 
 - **ID 약참조 vs 객체 참조**: 애그리거트 간(`Reservation` → `RoomType`)은 `roomTypeId`로 약참조. 장점=트랜잭션/로딩 단순, 단점=조인 시 별도 조회. 강한 일관성이 필요 없는 경계라 약참조 채택.
-- **`Money` VO vs `long`**: 금액을 `long`으로 두면 단위 혼동·연산 분산 위험. `Money` VO로 감싸 통화·합산을 한 곳에. (1주차 `PhoneNumber` record VO 패턴과 동일 철학)
+- **`Money` VO vs `long`**: 금액을 `long`으로 두면 단위 혼동·연산 분산 위험. `Money` VO로 감싸 통화·합산을 한 곳에. (기존 `PhoneNumber` record VO 패턴과 동일 철학)
 - **상태 전이를 Service vs enum**: enum(`canTransitionTo`)에 두어 상태 규칙이 상태 객체와 함께 살게 함. 서비스에 흩어진 `if (status == ...)` 분기를 제거.

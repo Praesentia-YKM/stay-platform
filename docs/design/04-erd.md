@@ -19,7 +19,7 @@ erDiagram
     RESERVATION ||--o| PAYMENT : "결제"
 
     MEMBER {
-        bigint id PK "1주차 도메인 — 참조만"
+        bigint id PK "선행 도메인 — 참조만"
     }
 
     PROPERTY {
@@ -100,7 +100,7 @@ erDiagram
 
 ## 2. 핵심 테이블 — `daily_room_inventory` (복합키 모델링)
 
-이 과제의 **심장**. "객실타입 하나가 날짜마다 재고·요금이 다르다"를 표현한다.
+이 설계의 **심장**. "객실타입 하나가 날짜마다 재고·요금이 다르다"를 표현한다.
 
 ### 2.1 논리적 자연키 vs 물리적 PK (트레이드오프)
 
