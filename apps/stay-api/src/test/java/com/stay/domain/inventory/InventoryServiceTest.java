@@ -27,7 +27,7 @@ class InventoryServiceTest {
     @BeforeEach
     void setUp() {
         repository = new FakeDailyRoomInventoryRepository();
-        inventoryService = new InventoryService(repository);
+        inventoryService = new InventoryService(repository, new PessimisticInventoryWriter(repository));
     }
 
     private DailyRoomInventory saveInventory(LocalDate stayDate, int totalCount) {

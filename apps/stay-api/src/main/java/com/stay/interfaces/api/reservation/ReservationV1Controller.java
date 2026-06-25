@@ -1,6 +1,7 @@
 package com.stay.interfaces.api.reservation;
 
 import com.stay.application.reservation.ReservationFacade;
+import com.stay.application.reservation.ReserveRetryExecutor;
 import com.stay.domain.user.User;
 import com.stay.interfaces.api.ApiResponse;
 import com.stay.interfaces.api.auth.LoginUser;
@@ -20,13 +21,14 @@ import java.util.List;
 public class ReservationV1Controller implements ReservationV1ApiSpec {
 
     private final ReservationFacade reservationFacade;
+    private final ReserveRetryExecutor reserveRetryExecutor;
 
     @PostMapping
     @Override
     public ApiResponse<ReservationV1Dto.ReservationResponse> reserve(
         @LoginUser User user, @RequestBody ReservationV1Dto.ReserveRequest request) {
         return ApiResponse.success(ReservationV1Dto.ReservationResponse.from(
-            reservationFacade.reserve(request.toCommand(user.getId()))));
+            reserveRetryExecutor.reserveWithRetry(request.toCommand(user.getId()))));
     }
 
     @PostMapping("/{reservationId}/confirm")

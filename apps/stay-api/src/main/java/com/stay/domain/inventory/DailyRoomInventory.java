@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Version;
 import lombok.Getter;
 
 import java.time.LocalDate;
@@ -35,6 +36,10 @@ public class DailyRoomInventory extends BaseEntity {
 
     @Column(name = "available_count", nullable = false)
     private int availableCount;
+
+    @Version
+    @Column(name = "version", nullable = false)
+    private long version;
 
     protected DailyRoomInventory() {}
 
@@ -68,7 +73,7 @@ public class DailyRoomInventory extends BaseEntity {
     }
 
     /** 재고 1 복원. 총 재고 초과 복원은 정합 붕괴이므로 거부한다. */
-    public void restore() {
+    public void restock() {
         if (availableCount >= totalCount) {
             throw new CoreException(ErrorType.CONFLICT, "복원이 총 재고를 초과할 수 없습니다: " + stayDate);
         }
