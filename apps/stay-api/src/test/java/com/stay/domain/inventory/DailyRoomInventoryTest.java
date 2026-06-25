@@ -60,24 +60,24 @@ class DailyRoomInventoryTest {
 
     @DisplayName("재고 복원은,")
     @Nested
-    class Restore {
+    class Restock {
         @DisplayName("차감된 만큼 되돌린다.")
         @Test
-        void restoresDeducted() {
+        void restocksDeducted() {
             DailyRoomInventory inventory = inventoryOf(2);
             inventory.deduct();
 
-            inventory.restore();
+            inventory.restock();
 
             assertThat(inventory.getAvailableCount()).isEqualTo(2);
         }
 
         @DisplayName("총 재고를 초과해 복원하면 CONFLICT.")
         @Test
-        void throwsConflict_whenRestoreExceedsTotal() {
+        void throwsConflict_whenRestockExceedsTotal() {
             DailyRoomInventory inventory = inventoryOf(2);
 
-            CoreException e = assertThrows(CoreException.class, inventory::restore);
+            CoreException e = assertThrows(CoreException.class, inventory::restock);
             assertThat(e.getErrorType()).isEqualTo(ErrorType.CONFLICT);
             assertThat(inventory.getAvailableCount()).isEqualTo(2);
         }
